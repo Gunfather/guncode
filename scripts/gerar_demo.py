@@ -5,7 +5,7 @@ Le um JSON no formato do dashboard do Setup Master e anonimiza-o:
   - remove caminhos, IDs e campos pessoais (setup, gpu, saude, automacoes)
   - substitui rotas internas e nomes de modelos por pseudonimos
   - desloca todas as datas para um periodo neutro
-  - escala os valores de tokens por um fator fixo
+  - escala tokens, pedidos e custo por um fator fixo
 
 O resultado e um JSON estatico, pronto a commitar num repo publico.
 
@@ -25,7 +25,7 @@ PROJ = Path(__file__).resolve().parents[1]
 SAIDA = PROJ / "demo" / "dashboard_dados.json"
 FATOR = 0.73
 CAMPOS_JANELA = ("5h", "dia", "semana", "mes", "go_mes")
-CAMPOS_ESCALADOS = ("tokens",)
+CAMPOS_ESCALADOS = ("tokens", "pedidos")
 
 
 def _data_neutra() -> datetime:
@@ -53,9 +53,10 @@ def _resumo_janela(janela: dict, fator: float) -> dict:
     novo = dict(janela)
     for campo in CAMPOS_ESCALADOS:
         novo[campo] = _escalar(novo.get(campo), fator)
-    novo["custo"] = janela.get("custo", 0.0)
+    novo["custo"] = round(float(janela.get("custo") or 0) * fator, 2)
     novo["por_modelo"] = {
-        modelo: {**dados, "tokens": _escalar(dados.get("tokens"), fator)}
+        modelo: {**dados, "tokens": _escalar(dados.get("tokens"), fator),
+                 "pedidos": _escalar(dados.get("pedidos"), fator)}
         for modelo, dados in (janela.get("por_modelo") or {}).items()
     }
     if isinstance(janela.get("go"), dict):
@@ -139,7 +140,8 @@ def derivar(original: dict, fator: float, data_neutra: datetime | None = None) -
     ]
 
     demo["modelos"] = [
-        {**modelo, "tokens": _escalar(modelo.get("tokens"), fator)}
+        {**modelo, "tokens": _escalar(modelo.get("tokens"), fator),
+         "pedidos": _escalar(modelo.get("pedidos"), fator)}
         for modelo in (original.get("modelos") or [])
     ]
 
@@ -156,10 +158,10 @@ def derivar(original: dict, fator: float, data_neutra: datetime | None = None) -
         demo["atividade"] = {
             "por_dia": [
                 {"dia": (date.fromisoformat(item["dia"]) + timedelta(days=deslocamento)).isoformat(),
-                 "pedidos": item.get("pedidos", 0)}
+                 "pedidos": _escalar(item.get("pedidos", 0), fator)}
                 for item in por_dia
             ],
-            "total": atividade.get("total", 0),
+            "total": _escalar(atividade.get("total", 0), fator),
             "dias": atividade.get("dias", len(por_dia)),
         }
     _anonimizar(demo)
@@ -178,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Deriva um demo anonimizado a partir dos dados reais.")
     p.add_argument("--origem", required=True, help="dashboard_dados.json de origem")
     p.add_argument("--saida", default=str(SAIDA))
-    p.add_argument("--fator", type=float, default=FATOR, help="fator de escala dos tokens")
+    p.add_argument("--fator", type=float, default=FATOR, help="fator de escala de tokens, pedidos e custo")
     p.add_argument("--data-neutra", help="ISO da data ficticia (omissao: hoje - 22 dias)")
     args = p.parse_args(argv)
 
