@@ -11,6 +11,8 @@
 
 **OpenCode setup HUD dashboard** — quota, models, activity and routing at a glance, in **PT/EN**, generated as a single self-contained HTML file (no server, no dependencies).
 
+**Demo online / Live demo:** [gunfather.github.io/guncode/dashboard/index.html](https://gunfather.github.io/guncode/dashboard/index.html)
+
 ![Dashboard HUD do GunCode](docs/imagens/hero.jpg)
 
 ## Pré-visualização / Preview
@@ -168,6 +170,7 @@ GunCode/
 
 - YouTube: [@gunfather-org](https://www.youtube.com/@gunfather-org)
 - Facebook: [GunfatherOfficial](https://www.facebook.com/GunfatherOfficial/)
+- Medium: [@gunfather](https://medium.com/@gunfather)
 
 ## Licença / License
 
