@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>GunCode: o HUD que mostra onde os teus tokens vão parar</title>
+<style>
+  body { font: 18px/1.6 Georgia, serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+  h1 { font-family: Arial, sans-serif; font-size: 2.1em; line-height: 1.15; }
+  h2 { font-family: Arial, sans-serif; font-size: 1.45em; margin-top: 2em; }
+  .sub { font-family: Arial, sans-serif; color: #555; font-size: 1.15em; }
+  figure { margin: 2em 0; }
+  img { max-width: 100%; }
+  figcaption, .legenda { font-family: Arial, sans-serif; color: #666; font-size: .9em; }
+  pre { background: #f2f2f2; padding: 14px; overflow-x: auto; font-size: .85em; line-height: 1.5; }
+  code { font-family: Consolas, monospace; }
+  a { color: #1a8917; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 2.5em 0; }
+</style>
+</head>
+<body>
+
+<h1>GunCode: o HUD que mostra onde os teus tokens vão parar</h1>
+<p class="sub"><strong>Um dashboard só de leitura para o setup OpenCode: um único HTML, zero dependências e em PT/EN.</strong></p>
+
+<figure>
+  <img src="imagens/01-capa-hero.jpg" alt="GunCode">
+  <figcaption>O GunCode é o HUD do setup: quota, consumo, modelos, atividade e routing num só painel.</figcaption>
+</figure>
+
+<hr>
+
+<p>Quem trabalha todos os dias com agentes de código conhece a sensação: os modelos multiplicam-se, as janelas de quota acumulam-se e, a certo ponto, já ninguém sabe bem porque é que o setup mudou de comportamento, quanto é que a semana já custou, ou que rota está a comer os tokens todos.</p>
+
+<p>O <strong>GunCode</strong> nasce desse incómodo. É um dashboard estilo HUD para monitorizar um setup OpenCode: uma consola de leitura que junta quota, modelos, atividade e routing num único ecrã, gerada como <strong>um só ficheiro HTML autónomo</strong> — sem servidor, sem base de dados própria, sem dependências.</p>
+
+<h2>O que é, exatamente</h2>
+
+<p>O GunCode é um gerador de HUD em Python que lê um JSON com o estado do setup e desenha o painel. Escreve-se um comando, sai um HTML pronto a abrir no browser:</p>
+
+<pre><code>python scripts\dashboard_html.py</code></pre>
+
+<p>O resultado abre em <code>dashboard/index.html</code>. O demo incluído é derivado de uso real, mas anonimizado, por isso pode ser visto e partilhado sem expor nada.</p>
+
+<figure>
+  <img src="imagens/02-dashboard-pt.jpg" alt="Dashboard em português">
+  <figcaption>O HUD completo em português: janelas de quota, consumo, modelos, atividade e decisões de routing.</figcaption>
+</figure>
+
+<figure>
+  <img src="imagens/03-dashboard-en.jpg" alt="Dashboard em inglês">
+  <figcaption>O mesmo painel em inglês — toda a interface alterna entre PT e EN.</figcaption>
+</figure>
+
+<h2>O que o HUD mostra</h2>
+
+<ul>
+  <li><strong>Quota</strong> — janelas de 5 horas, semana e mês, percentagens usadas, modo atual (normal, poupança, crítico, paragem), paralelismo e permissões do Go, com os motivos da decisão à vista.</li>
+  <li><strong>Consumo</strong> — tokens e pedidos por janela, custo do mês, séries históricas e a repartição entre o plano principal e o Go.</li>
+  <li><strong>Modelos</strong> — os modelos mais usados, por tokens e por pedidos.</li>
+  <li><strong>Atividade</strong> — pedidos por dia nos últimos 14 dias.</li>
+  <li><strong>Routing</strong> — as decisões recentes de modo, com timestamp e a razão de cada uma.</li>
+  <li><strong>Setup e vault</strong> <em>(opcional)</em> — notas, palavras, links quebrados, órfãos, skills, scripts, regras de memória, post-its, tokens do AGENTS, pastas e tags do vault.</li>
+  <li><strong>GPU</strong> <em>(opcional)</em> — segundos e chamadas de ZeroGPU nas últimas 24 horas.</li>
+  <li><strong>Automações</strong> <em>(opcional)</em> — tarefas agendadas: agenda, execuções, falhas e estado.</li>
+  <li><strong>Saúde</strong> <em>(opcional)</em> — sistemas monitorizados, registos e último evento.</li>
+</ul>
+
+<p>Tudo isto é <strong>só de leitura</strong>: o GunCode observa e agrega, mas não altera a configuração, não define limites nem dispara alertas. O modo mostrado vem da lógica de quota do próprio setup.</p>
+
+<h2>Como funciona</h2>
+
+<p>O GunCode não fala com o OpenCode diretamente. Lê um JSON com o estado do setup e desenha o HUD a partir dele:</p>
+
+<pre><code>OpenCode (sessões, quota, modelos, vault…)
+        │  agregador (ex.: dashboard_master.py numa tarefa agendada)
+        ▼
+dashboard_dados.json
+        │  python scripts\dashboard_html.py --dados … --saida …
+        ▼
+dashboard/index.html (demo)  ·  dashboard/local.html (dados reais)</code></pre>
+
+<p>O agregador que recolhe os dados vive fora do repositório: qualquer script que produza o esquema do <code>demo/dashboard_dados.json</code> serve. No setup original corre a cada 15 minutos.</p>
+
+<p>Para quem quer começar sem escrever um agregador de raiz, o repositório inclui um <strong>agregador de referência</strong> (só biblioteca padrão) que lê a base local do OpenCode:</p>
+
+<pre><code>python scripts\agregar_opencode.py --saida dados.json
+python scripts\dashboard_html.py --dados dados.json --abrir</code></pre>
+
+<p>Por omissão lê <code>%USERPROFILE%\.local\share\opencode\opencode.db</code> (ou um caminho indicado com <code>--db</code> / <code>OPENCODE_DB</code>). Os campos centrais saem da base; quota e decisões ficam neutros, porque as quotas do provider não estão guardadas localmente.</p>
+
+<h2>Privacidade por defeito</h2>
+
+<p>Um dashboard destes vê muita coisa, e por isso o desenho é conservador: o ficheiro com dados reais (<code>dashboard/local.html</code>) está no <code>.gitignore</code> e nunca deve ser publicado. O que se partilha é o demo, gerado por um script que desloca datas, escala valores, remove caminhos e avisos e troca nomes reais de modelos e rotas por pseudónimos (<code>modelo-01</code>, <code>rota-01</code>, …).</p>
+
+<p>Em suma: <strong>mostrar sem expor</strong>.</p>
+
+<h2>Começar</h2>
+
+<pre><code>git clone https://github.com/Gunfather/guncode
+cd guncode
+python scripts\dashboard_html.py --abrir</code></pre>
+
+<p>Requisitos: <strong>Python 3.10+</strong> e nada mais. O gerador usa só a biblioteca padrão.</p>
+
+<p>Para usar os teus próprios dados, basta apontar <code>--dados</code> para o teu JSON:</p>
+
+<pre><code>python scripts\dashboard_html.py --dados caminho\dashboard_dados.json --saida dashboard\index.html</code></pre>
+
+<h2>O que o GunCode não é</h2>
+
+<ul>
+  <li>Não recolhe dados sozinho: o JSON tem de ser produzido por um agregador.</li>
+  <li>Não altera o setup, não define limites nem dispara alertas.</li>
+  <li>Não é um serviço: não há servidor, não há conta, não há telemetria.</li>
+</ul>
+
+<p>É uma janela. E, como todas as boas janelas, a utilidade está naquilo que deixa ver.</p>
+
+<hr>
+
+<p><strong>GunCode</strong> está em <a href="https://github.com/Gunfather/guncode">github.com/Gunfather/guncode</a> e é publicado sob licença MIT.</p>
+
+<p><strong>Ligações</strong></p>
+
+<ul>
+  <li>GitHub: <a href="https://github.com/Gunfather/guncode">Gunfather/guncode</a></li>
+  <li>YouTube: <a href="https://www.youtube.com/@gunfather-org">@gunfather-org</a></li>
+  <li>Instagram: <a href="https://www.instagram.com/gunfather_official/">@gunfather_official</a></li>
+  <li>Facebook: <a href="https://www.facebook.com/GunfatherOfficial/">GunfatherOfficial</a></li>
+  <li>Medium: <a href="https://medium.com/@gunfather">@gunfather</a></li>
+</ul>
+
+</body>
+</html>
