@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.log
+
+# Dados locais reais - nunca versionar
+metrics/
+estado/
+demo/real_*.json
+dashboard/local.html
+
+# Vetores originais da marca (ficam só localmente)
+docs/imagens/marca/_originais/

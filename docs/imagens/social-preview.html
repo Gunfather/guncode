@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>GunCode - social preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: #0a0a0a; }
+  .banner {
+    position: relative; width: 1280px; height: 640px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 96px;
+    background:
+      radial-gradient(900px 520px at 78% 18%, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(700px 420px at 12% -10%, rgba(255,255,255,.06), transparent 55%),
+      radial-gradient(140% 120% at 50% 50%, transparent 50%, rgba(0,0,0,.7) 100%),
+      #0a0a0a;
+    font-family: 'Segoe UI', system-ui, sans-serif; color: #e6e6e6;
+  }
+  .banner::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+  .banner::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity: .12;
+  }
+  .borda { position: absolute; inset: 22px; border: 1px solid rgba(255,255,255,.18); pointer-events: none; }
+  .cantos { position: absolute; inset: 22px; pointer-events: none; }
+  .cantos i { position: absolute; width: 26px; height: 26px; border: 0 solid #f2f2f2; }
+  .cantos i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .cantos i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .cantos i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .cantos i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .conteudo { position: relative; z-index: 2; display: flex; align-items: center; gap: 56px; }
+  .texto { flex: 1; }
+  .marca { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+  .marca .g {
+    width: 96px; height: 96px; display: grid; place-items: center;
+    border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .marca .g img { height: 74px; width: auto; filter: drop-shadow(0 0 14px rgba(255,255,255,.35)); }
+  .marca .w { height: 58px; width: auto; filter: drop-shadow(0 0 16px rgba(255,255,255,.3)); }
+
+  .sub { font-size: 21px; letter-spacing: 1px; color: #b9b9b9; }
+  .sub b { color: #f5f5f5; font-weight: 600; }
+  .linha { display: flex; align-items: center; gap: 14px; margin: 20px 0 30px; }
+  .linha::before { content: ""; width: 42px; height: 1px; background: #f2f2f2; box-shadow: 0 0 8px rgba(255,255,255,.6); }
+  .linha span { font: 600 12px Consolas, monospace; letter-spacing: 4px; color: #9a9a9a; text-transform: uppercase; }
+
+  .pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill {
+    font: 600 13px Consolas, monospace; letter-spacing: 1px; color: #d8d8d8;
+    border: 1px solid rgba(255,255,255,.28); padding: 9px 18px; background: rgba(255,255,255,.05);
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  }
+  .pill.principal { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
+
+  .lado { position: relative; width: 300px; height: 300px; flex: none; }
+  .anel {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(#f2f2f2 0 1.1deg, transparent 1.1deg 7.5deg);
+    -webkit-mask: radial-gradient(circle, transparent 62%, #000 63% 94%, transparent 95%);
+            mask: radial-gradient(circle, transparent 62%, #000 63% 94%, transparent 95%);
+    opacity: .5;
+  }
+  .anel2 {
+    position: absolute; inset: 46px; border-radius: 50%;
+    background: repeating-conic-gradient(#9a9a9a 0 .8deg, transparent .8deg 11deg);
+    -webkit-mask: radial-gradient(circle, transparent 70%, #000 71% 96%, transparent 97%);
+            mask: radial-gradient(circle, transparent 70%, #000 71% 96%, transparent 97%);
+    opacity: .35;
+  }
+  .centro {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 700 54px Consolas, monospace; color: #f5f5f5;
+    text-shadow: 0 0 26px rgba(255,255,255,.55);
+  }
+  .centro small { display: block; font: 600 10px Consolas, monospace; letter-spacing: 3px; color: #9a9a9a; text-align: center; margin-top: 6px; }
+
+  .rodape {
+    position: absolute; left: 96px; right: 96px; bottom: 52px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 11px Consolas, monospace; letter-spacing: 2px; color: #7a7a7a; text-transform: uppercase;
+  }
+  .rodape .vivo { display: inline-flex; align-items: center; gap: 9px; }
+  .rodape .vivo::before { content: ""; width: 7px; height: 7px; background: #f2f2f2; box-shadow: 0 0 10px #fff; animation: pulso 2.6s ease-in-out infinite; }
+  @keyframes pulso { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="borda"></div>
+  <div class="cantos"><i></i><i></i><i></i><i></i></div>
+
+  <div class="conteudo">
+    <div class="texto">
+      <div class="marca">
+        <div class="g"><img src="marca/g-mark-branco.png" alt="GunCode"></div>
+        <img class="w" src="marca/guncode-wordmark-grok.png" alt="GunCode">
+      </div>
+      <div class="sub"><b>Dashboard HUD do setup OpenCode</b> — quota, modelos, atividade e routing num único HTML autónomo.</div>
+      <div class="linha"><span>PT / EN · sem servidor · sem dependências</span></div>
+      <div class="pills">
+        <span class="pill principal">HTML ÚNICO</span>
+        <span class="pill">Python · stdlib</span>
+        <span class="pill">SÓ DE LEITURA</span>
+        <span class="pill">MIT</span>
+      </div>
+    </div>
+
+    <div class="lado" aria-hidden="true">
+      <div class="anel"></div>
+      <div class="anel2"></div>
+      <div class="centro">73%<small>JANELA 5H</small></div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <span class="vivo">GUNCODE · dashboard</span>
+    <span>quota · modelos · atividade · routing</span>
+  </div>
+</div>
+</body>
+</html>

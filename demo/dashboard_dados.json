@@ -1,0 +1,1542 @@
+{
+  "versao": 1,
+  "demo": true,
+  "gerado_em": "2026-11-21T09:12:00",
+  "quota": {
+    "ts": "2026-11-21T09:12:00",
+    "modo": "poupanca",
+    "motivos": [],
+    "percentuais": {
+      "semana": 40.0,
+      "mes": 20.0
+    },
+    "fontes": {
+      "semana": "orcamento(go)",
+      "mes": "orcamento(go)"
+    },
+    "niveis": {
+      "5h": 0,
+      "semana": 0,
+      "mes": 0
+    },
+    "modelos_subtarefas": [
+      "rota-01",
+      "rota-02",
+      "rota-03"
+    ],
+    "permitir_go_principal": true,
+    "permitir_go_subtarefas": false,
+    "paralelismo": 1,
+    "pausa": false
+  },
+  "snapshot_ts": "2026-11-21T09:11:59",
+  "janelas": {
+    "5h": {
+      "desde": "2026-12-13T02:14:01",
+      "tokens": 24793109,
+      "pedidos": 427,
+      "custo": 0.0,
+      "por_modelo": {
+        "modelo-01": {
+          "tokens": 24647733,
+          "pedidos": 420,
+          "custo": 0.0
+        },
+        "modelo-02": {
+          "tokens": 145376,
+          "pedidos": 7,
+          "custo": 0.0
+        }
+      },
+      "go": {
+        "tokens": 0,
+        "pedidos": 0,
+        "custo": 0,
+        "por_modelo": {}
+      }
+    },
+    "dia": {
+      "desde": "2026-12-13T00:00:00",
+      "tokens": 26813988,
+      "pedidos": 466,
+      "custo": 0.0,
+      "por_modelo": {
+        "modelo-01": {
+          "tokens": 26668613,
+          "pedidos": 459,
+          "custo": 0.0
+        },
+        "modelo-02": {
+          "tokens": 145376,
+          "pedidos": 7,
+          "custo": 0.0
+        }
+      },
+      "go": {
+        "tokens": 0,
+        "pedidos": 0,
+        "custo": 0,
+        "por_modelo": {}
+      }
+    },
+    "semana": {
+      "desde": "2026-12-06T07:14:01",
+      "tokens": 774844066,
+      "pedidos": 7464,
+      "custo": 0.0034,
+      "por_modelo": {
+        "modelo-01": {
+          "tokens": 488291989,
+          "pedidos": 4057,
+          "custo": 0.0
+        },
+        "modelo-03": {
+          "tokens": 129671102,
+          "pedidos": 759,
+          "custo": 0.0
+        },
+        "modelo-04": {
+          "tokens": 62201195,
+          "pedidos": 944,
+          "custo": 0.0
+        },
+        "modelo-05": {
+          "tokens": 40042566,
+          "pedidos": 731,
+          "custo": 0.0
+        },
+        "modelo-06": {
+          "tokens": 15901926,
+          "pedidos": 113,
+          "custo": 0.0
+        },
+        "modelo-07": {
+          "tokens": 14059266,
+          "pedidos": 175,
+          "custo": 0.0
+        },
+        "modelo-08": {
+          "tokens": 10100658,
+          "pedidos": 222,
+          "custo": 0.0
+        },
+        "modelo-09": {
+          "tokens": 9605858,
+          "pedidos": 301,
+          "custo": 0.0
+        },
+        "modelo-10": {
+          "tokens": 3356615,
+          "pedidos": 74,
+          "custo": 0.0
+        },
+        "modelo-02": {
+          "tokens": 1030419,
+          "pedidos": 51,
+          "custo": 0.0
+        },
+        "modelo-11": {
+          "tokens": 222505,
+          "pedidos": 6,
+          "custo": 0.0
+        },
+        "modelo-12": {
+          "tokens": 158863,
+          "pedidos": 10,
+          "custo": 0.0
+        },
+        "modelo-13": {
+          "tokens": 103799,
+          "pedidos": 9,
+          "custo": 0.0
+        },
+        "modelo-14": {
+          "tokens": 38195,
+          "pedidos": 5,
+          "custo": 0.0
+        },
+        "modelo-15": {
+          "tokens": 32637,
+          "pedidos": 3,
+          "custo": 0.0
+        },
+        "modelo-16": {
+          "tokens": 8359,
+          "pedidos": 1,
+          "custo": 0.0034
+        },
+        "modelo-17": {
+          "tokens": 8321,
+          "pedidos": 1,
+          "custo": 0.0
+        },
+        "modelo-18": {
+          "tokens": 8265,
+          "pedidos": 1,
+          "custo": 0.0
+        },
+        "modelo-19": {
+          "tokens": 1529,
+          "pedidos": 1,
+          "custo": 0.0
+        }
+      },
+      "go": {
+        "tokens": 15934563,
+        "pedidos": 116,
+        "custo": 0.0,
+        "por_modelo": {
+          "modelo-06": {
+            "tokens": 15901926,
+            "pedidos": 113,
+            "custo": 0.0
+          },
+          "modelo-15": {
+            "tokens": 32637,
+            "pedidos": 3,
+            "custo": 0.0
+          }
+        }
+      }
+    },
+    "mes": {
+      "desde": "2026-12-01T00:00:00",
+      "tokens": 1192285373,
+      "pedidos": 11429,
+      "custo": 0.0852,
+      "por_modelo": {
+        "modelo-01": {
+          "tokens": 488291989,
+          "pedidos": 4057,
+          "custo": 0.0
+        },
+        "modelo-12": {
+          "tokens": 234543768,
+          "pedidos": 1550,
+          "custo": 0.0
+        },
+        "modelo-03": {
+          "tokens": 129671102,
+          "pedidos": 759,
+          "custo": 0.0
+        },
+        "modelo-18": {
+          "tokens": 93071831,
+          "pedidos": 1103,
+          "custo": 0.0
+        },
+        "modelo-04": {
+          "tokens": 91495976,
+          "pedidos": 1393,
+          "custo": 0.0
+        },
+        "modelo-05": {
+          "tokens": 40146892,
+          "pedidos": 736,
+          "custo": 0.0
+        },
+        "modelo-09": {
+          "tokens": 31198017,
+          "pedidos": 718,
+          "custo": 0.0
+        },
+        "modelo-17": {
+          "tokens": 29309548,
+          "pedidos": 348,
+          "custo": 0.0
+        },
+        "modelo-06": {
+          "tokens": 15901926,
+          "pedidos": 113,
+          "custo": 0.0
+        },
+        "modelo-07": {
+          "tokens": 14059266,
+          "pedidos": 175,
+          "custo": 0.0
+        },
+        "modelo-08": {
+          "tokens": 10100658,
+          "pedidos": 222,
+          "custo": 0.0
+        },
+        "modelo-20": {
+          "tokens": 4475174,
+          "pedidos": 27,
+          "custo": 0.0
+        },
+        "modelo-11": {
+          "tokens": 3859917,
+          "pedidos": 60,
+          "custo": 0.0
+        },
+        "modelo-10": {
+          "tokens": 3568789,
+          "pedidos": 76,
+          "custo": 0.0
+        },
+        "modelo-21": {
+          "tokens": 1353110,
+          "pedidos": 21,
+          "custo": 0.033
+        },
+        "modelo-02": {
+          "tokens": 1030419,
+          "pedidos": 51,
+          "custo": 0.0
+        },
+        "modelo-13": {
+          "tokens": 103799,
+          "pedidos": 9,
+          "custo": 0.0
+        },
+        "modelo-14": {
+          "tokens": 38195,
+          "pedidos": 5,
+          "custo": 0.0
+        },
+        "modelo-15": {
+          "tokens": 32637,
+          "pedidos": 3,
+          "custo": 0.0
+        },
+        "modelo-22": {
+          "tokens": 22471,
+          "pedidos": 1,
+          "custo": 0.0487
+        },
+        "modelo-16": {
+          "tokens": 8359,
+          "pedidos": 1,
+          "custo": 0.0034
+        },
+        "modelo-19": {
+          "tokens": 1529,
+          "pedidos": 1,
+          "custo": 0.0
+        }
+      },
+      "go": {
+        "tokens": 15934563,
+        "pedidos": 116,
+        "custo": 0.0,
+        "por_modelo": {
+          "modelo-06": {
+            "tokens": 15901926,
+            "pedidos": 113,
+            "custo": 0.0
+          },
+          "modelo-15": {
+            "tokens": 32637,
+            "pedidos": 3,
+            "custo": 0.0
+          }
+        }
+      }
+    }
+  },
+  "consumo_historico": [
+    {
+      "ts": "2026-11-20T09:27:00",
+      "5h": 29606214,
+      "dia": 30844489,
+      "semana": 726158422,
+      "mes": 1121473382,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T09:42:00",
+      "5h": 31507654,
+      "dia": 32745928,
+      "semana": 727767566,
+      "mes": 1123374822,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T09:57:04",
+      "5h": 33252975,
+      "dia": 34615240,
+      "semana": 729515265,
+      "mes": 1125244134,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T10:12:00",
+      "5h": 36373299,
+      "dia": 37735564,
+      "semana": 732635589,
+      "mes": 1128364458,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T10:27:00",
+      "5h": 36464710,
+      "dia": 37910560,
+      "semana": 732810585,
+      "mes": 1128539454,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T10:42:00",
+      "5h": 36261724,
+      "dia": 38090110,
+      "semana": 732990135,
+      "mes": 1128719004,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T10:57:00",
+      "5h": 32265593,
+      "dia": 38262805,
+      "semana": 733162829,
+      "mes": 1128891698,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T11:12:00",
+      "5h": 27718861,
+      "dia": 38441312,
+      "semana": 733155517,
+      "mes": 1129070206,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T11:27:00",
+      "5h": 24366574,
+      "dia": 38625649,
+      "semana": 733001686,
+      "mes": 1129254543,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T11:42:00",
+      "5h": 22478073,
+      "dia": 38816382,
+      "semana": 732651994,
+      "mes": 1129445276,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T11:57:00",
+      "5h": 20598790,
+      "dia": 39114364,
+      "semana": 732243354,
+      "mes": 1129743258,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T12:12:00",
+      "5h": 15859329,
+      "dia": 39711615,
+      "semana": 732410498,
+      "mes": 1130340508,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T12:27:02",
+      "5h": 13064008,
+      "dia": 41490252,
+      "semana": 733827545,
+      "mes": 1132119146,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T12:42:00",
+      "5h": 14465011,
+      "dia": 43153300,
+      "semana": 735490592,
+      "mes": 1133782193,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T12:57:00",
+      "5h": 16017271,
+      "dia": 45026511,
+      "semana": 737274277,
+      "mes": 1135655405,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T13:12:00",
+      "5h": 16120085,
+      "dia": 45404585,
+      "semana": 735977942,
+      "mes": 1136033479,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T13:27:00",
+      "5h": 16685078,
+      "dia": 46306162,
+      "semana": 735376965,
+      "mes": 1136935056,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T13:42:00",
+      "5h": 17818939,
+      "dia": 47726687,
+      "semana": 736164894,
+      "mes": 1138355580,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T13:57:00",
+      "5h": 18937833,
+      "dia": 49183016,
+      "semana": 736903173,
+      "mes": 1139811910,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T14:12:00",
+      "5h": 20244729,
+      "dia": 50763074,
+      "semana": 737515238,
+      "mes": 1141391968,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T14:27:00",
+      "5h": 21803285,
+      "dia": 52647774,
+      "semana": 739074781,
+      "mes": 1143276667,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T14:42:00",
+      "5h": 20348581,
+      "dia": 53094510,
+      "semana": 739521517,
+      "mes": 1143723403,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T14:57:00",
+      "5h": 18933644,
+      "dia": 53548884,
+      "semana": 739975891,
+      "mes": 1144177777,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T15:12:00",
+      "5h": 16417252,
+      "dia": 54152816,
+      "semana": 740579824,
+      "mes": 1144781710,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T15:27:00",
+      "5h": 16893788,
+      "dia": 54804348,
+      "semana": 741231355,
+      "mes": 1145433241,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T15:42:00",
+      "5h": 17397892,
+      "dia": 55488002,
+      "semana": 741915010,
+      "mes": 1146116896,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T15:57:00",
+      "5h": 18943370,
+      "dia": 57206175,
+      "semana": 743633182,
+      "mes": 1147835068,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T16:12:00",
+      "5h": 19767660,
+      "dia": 58208972,
+      "semana": 744635980,
+      "mes": 1148837866,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T16:27:00",
+      "5h": 20628384,
+      "dia": 59254033,
+      "semana": 745681040,
+      "mes": 1149882926,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T16:42:01",
+      "5h": 21246689,
+      "dia": 60063071,
+      "semana": 746490078,
+      "mes": 1150691964,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T16:57:00",
+      "5h": 21289656,
+      "dia": 60404021,
+      "semana": 746831028,
+      "mes": 1151032914,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T17:12:00",
+      "5h": 20864030,
+      "dia": 60575645,
+      "semana": 747002652,
+      "mes": 1151204538,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T17:27:00",
+      "5h": 19209603,
+      "dia": 60751567,
+      "semana": 747178575,
+      "mes": 1151380461,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T17:42:00",
+      "5h": 17778262,
+      "dia": 60931561,
+      "semana": 747358569,
+      "mes": 1151560455,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T17:57:00",
+      "5h": 16090717,
+      "dia": 61117228,
+      "semana": 747544235,
+      "mes": 1151746121,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T18:12:00",
+      "5h": 15903327,
+      "dia": 61307912,
+      "semana": 747734919,
+      "mes": 1151936806,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T18:27:00",
+      "5h": 15146415,
+      "dia": 61503753,
+      "semana": 747930760,
+      "mes": 1152132646,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T18:42:00",
+      "5h": 13935716,
+      "dia": 61704584,
+      "semana": 748131591,
+      "mes": 1152333477,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T18:57:00",
+      "5h": 12704559,
+      "dia": 61887576,
+      "semana": 748314583,
+      "mes": 1152516469,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T19:12:00",
+      "5h": 11232367,
+      "dia": 62067708,
+      "semana": 748494715,
+      "mes": 1152696601,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T19:27:00",
+      "5h": 9954601,
+      "dia": 62602375,
+      "semana": 749029382,
+      "mes": 1153231269,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T19:42:00",
+      "5h": 10255204,
+      "dia": 63349713,
+      "semana": 749776721,
+      "mes": 1153978607,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T19:56:59",
+      "5h": 10333001,
+      "dia": 63881885,
+      "semana": 750308892,
+      "mes": 1154510778,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T20:11:59",
+      "5h": 10451520,
+      "dia": 64604336,
+      "semana": 750501451,
+      "mes": 1155233230,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T20:26:59",
+      "5h": 10018252,
+      "dia": 64822600,
+      "semana": 748994118,
+      "mes": 1155451493,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T20:41:59",
+      "5h": 9634244,
+      "dia": 65122246,
+      "semana": 746814029,
+      "mes": 1155751139,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T20:56:59",
+      "5h": 8633892,
+      "dia": 65840067,
+      "semana": 745207053,
+      "mes": 1156468961,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T21:11:59",
+      "5h": 8343654,
+      "dia": 66552626,
+      "semana": 744335509,
+      "mes": 1157181520,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T21:26:59",
+      "5h": 7727833,
+      "dia": 66981865,
+      "semana": 743791377,
+      "mes": 1157610759,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T21:41:59",
+      "5h": 8656662,
+      "dia": 68777819,
+      "semana": 743237632,
+      "mes": 1159406712,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T21:56:59",
+      "5h": 9526499,
+      "dia": 69930520,
+      "semana": 744211494,
+      "mes": 1160559414,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T22:11:59",
+      "5h": 10765752,
+      "dia": 71341396,
+      "semana": 744992126,
+      "mes": 1161970290,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T22:26:59",
+      "5h": 11304051,
+      "dia": 72055619,
+      "semana": 745663913,
+      "mes": 1162684512,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T22:41:59",
+      "5h": 11314512,
+      "dia": 72246074,
+      "semana": 745725591,
+      "mes": 1162874967,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T22:56:59",
+      "5h": 11316943,
+      "dia": 72434171,
+      "semana": 745864142,
+      "mes": 1163063065,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T23:11:59",
+      "5h": 11319028,
+      "dia": 72626940,
+      "semana": 745879170,
+      "mes": 1163255834,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T23:26:59",
+      "5h": 11320028,
+      "dia": 72823780,
+      "semana": 746076010,
+      "mes": 1163452674,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T23:41:59",
+      "5h": 11314507,
+      "dia": 73019090,
+      "semana": 746271320,
+      "mes": 1163647984,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-20T23:56:59",
+      "5h": 11331056,
+      "dia": 73218631,
+      "semana": 746470862,
+      "mes": 1163847525,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T00:11:59",
+      "5h": 11354528,
+      "dia": 73422236,
+      "semana": 746674466,
+      "mes": 1164051129,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T00:26:59",
+      "5h": 10967940,
+      "dia": 73622437,
+      "semana": 746874668,
+      "mes": 1164251331,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T00:41:59",
+      "5h": 10456546,
+      "dia": 73806259,
+      "semana": 747058489,
+      "mes": 1164435152,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T00:56:59",
+      "5h": 10098802,
+      "dia": 73980686,
+      "semana": 747232917,
+      "mes": 1164609580,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T01:11:59",
+      "5h": 9556717,
+      "dia": 74161053,
+      "semana": 747413283,
+      "mes": 1164789947,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T01:26:59",
+      "5h": 9525049,
+      "dia": 74347649,
+      "semana": 747599880,
+      "mes": 1164976543,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T01:41:59",
+      "5h": 9419373,
+      "dia": 74541619,
+      "semana": 747793849,
+      "mes": 1165170513,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T01:56:59",
+      "5h": 8953699,
+      "dia": 74793766,
+      "semana": 748045996,
+      "mes": 1165422660,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T02:11:59",
+      "5h": 8450033,
+      "dia": 208893,
+      "semana": 748254890,
+      "mes": 1165631553,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T02:26:59",
+      "5h": 8197352,
+      "dia": 424497,
+      "semana": 748470494,
+      "mes": 1165847157,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T02:41:59",
+      "5h": 6663752,
+      "dia": 647805,
+      "semana": 748693801,
+      "mes": 1166070465,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T02:56:59",
+      "5h": 5801343,
+      "dia": 938097,
+      "semana": 748984093,
+      "mes": 1166360757,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T03:11:59",
+      "5h": 4676532,
+      "dia": 1224162,
+      "semana": 749270158,
+      "mes": 1166646822,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T03:26:59",
+      "5h": 4191403,
+      "dia": 1453256,
+      "semana": 749499252,
+      "mes": 1166875915,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T03:41:59",
+      "5h": 4186340,
+      "dia": 1638647,
+      "semana": 749684643,
+      "mes": 1167061307,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T03:56:59",
+      "5h": 4186868,
+      "dia": 1827272,
+      "semana": 749873269,
+      "mes": 1167249932,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T04:11:59",
+      "5h": 4187706,
+      "dia": 2020879,
+      "semana": 750066876,
+      "mes": 1167443539,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T04:26:59",
+      "5h": 4184859,
+      "dia": 2214873,
+      "semana": 750260870,
+      "mes": 1167637533,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T04:41:59",
+      "5h": 4188356,
+      "dia": 2413680,
+      "semana": 750459676,
+      "mes": 1167836340,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T04:56:59",
+      "5h": 4182358,
+      "dia": 2607223,
+      "semana": 750653219,
+      "mes": 1168029883,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T05:12:00",
+      "5h": 4151528,
+      "dia": 2779997,
+      "semana": 750825993,
+      "mes": 1168202657,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T05:26:59",
+      "5h": 4108074,
+      "dia": 2936745,
+      "semana": 750982742,
+      "mes": 1168359405,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T05:42:00",
+      "5h": 4200524,
+      "dia": 3213017,
+      "semana": 751259013,
+      "mes": 1168635677,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T05:57:00",
+      "5h": 4226485,
+      "dia": 3413405,
+      "semana": 751459401,
+      "mes": 1168836065,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T06:12:00",
+      "5h": 4322783,
+      "dia": 3690070,
+      "semana": 751736067,
+      "mes": 1169112730,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T06:27:00",
+      "5h": 5189298,
+      "dia": 4743182,
+      "semana": 752837903,
+      "mes": 1170214566,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T06:42:00",
+      "5h": 6778316,
+      "dia": 6526169,
+      "semana": 754556246,
+      "mes": 1171997553,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T06:57:00",
+      "5h": 7772228,
+      "dia": 7772228,
+      "semana": 755802306,
+      "mes": 1173243613,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T07:12:00",
+      "5h": 9482784,
+      "dia": 9691677,
+      "semana": 757721754,
+      "mes": 1175163061,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T07:27:00",
+      "5h": 10821156,
+      "dia": 11245653,
+      "semana": 759275730,
+      "mes": 1176717037,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T07:41:59",
+      "5h": 15294848,
+      "dia": 15942652,
+      "semana": 763972730,
+      "mes": 1181414037,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T07:57:00",
+      "5h": 16127928,
+      "dia": 17066025,
+      "semana": 765096102,
+      "mes": 1182537409,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T08:11:59",
+      "5h": 18546133,
+      "dia": 19770295,
+      "semana": 767800372,
+      "mes": 1185241679,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T08:27:00",
+      "5h": 20092329,
+      "dia": 21545584,
+      "semana": 769575662,
+      "mes": 1187016969,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T08:42:00",
+      "5h": 20992892,
+      "dia": 22631539,
+      "semana": 770661616,
+      "mes": 1188102923,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T08:57:00",
+      "5h": 22942942,
+      "dia": 24770214,
+      "semana": 772800291,
+      "mes": 1190241598,
+      "go_mes": 15934563
+    },
+    {
+      "ts": "2026-11-21T09:11:59",
+      "5h": 24793109,
+      "dia": 26813988,
+      "semana": 774844066,
+      "mes": 1192285373,
+      "go_mes": 15934563
+    }
+  ],
+  "modelos": [
+    {
+      "nome": "modelo-01",
+      "tokens": 488291989,
+      "pedidos": 4057,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-12",
+      "tokens": 234543768,
+      "pedidos": 1550,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-03",
+      "tokens": 129671102,
+      "pedidos": 759,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-18",
+      "tokens": 93071831,
+      "pedidos": 1103,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-04",
+      "tokens": 91495976,
+      "pedidos": 1393,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-05",
+      "tokens": 40146892,
+      "pedidos": 736,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-09",
+      "tokens": 31198017,
+      "pedidos": 718,
+      "custo": 0.0
+    },
+    {
+      "nome": "modelo-17",
+      "tokens": 29309548,
+      "pedidos": 348,
+      "custo": 0.0
+    }
+  ],
+  "decisoes": [
+    {
+      "ts": "2026-11-21T09:12:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T08:57:01",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T08:42:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T08:27:01",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T08:12:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:57:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:42:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:27:00",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:13:52",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:13:42",
+      "modo": "poupanca",
+      "motivos": [],
+      "percentuais": {
+        "semana": 40.0,
+        "mes": 20.0
+      },
+      "fontes": {
+        "semana": "orcamento(go)",
+        "mes": "orcamento(go)"
+      },
+      "niveis": {
+        "5h": 0,
+        "semana": 0,
+        "mes": 0
+      },
+      "modelos_subtarefas": [
+        "rota-01",
+        "rota-02",
+        "rota-03"
+      ],
+      "permitir_go_principal": true,
+      "permitir_go_subtarefas": false,
+      "paralelismo": 1,
+      "pausa": false,
+      "avisos": [
+        "dados da consola expirados; ignorados",
+        "5h: percentagem desconhecida (consola sem dados e orcamento nao calibrado)",
+        "consola expirada ou ausente: modo conservador (minimo poupanca)"
+      ]
+    }
+  ],
+  "atividade": {
+    "por_dia": [
+      {
+        "dia": "2026-11-08",
+        "pedidos": 0
+      },
+      {
+        "dia": "2026-11-09",
+        "pedidos": 0
+      },
+      {
+        "dia": "2026-11-10",
+        "pedidos": 415
+      },
+      {
+        "dia": "2026-11-11",
+        "pedidos": 2159
+      },
+      {
+        "dia": "2026-11-12",
+        "pedidos": 699
+      },
+      {
+        "dia": "2026-11-13",
+        "pedidos": 779
+      },
+      {
+        "dia": "2026-11-14",
+        "pedidos": 9
+      },
+      {
+        "dia": "2026-11-15",
+        "pedidos": 581
+      },
+      {
+        "dia": "2026-11-16",
+        "pedidos": 956
+      },
+      {
+        "dia": "2026-11-17",
+        "pedidos": 1475
+      },
+      {
+        "dia": "2026-11-18",
+        "pedidos": 1275
+      },
+      {
+        "dia": "2026-11-19",
+        "pedidos": 1559
+      },
+      {
+        "dia": "2026-11-20",
+        "pedidos": 1183
+      },
+      {
+        "dia": "2026-11-21",
+        "pedidos": 467
+      }
+    ],
+    "total": 11557,
+    "dias": 14
+  }
+}
