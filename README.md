@@ -26,6 +26,24 @@
 
 ---
 
+## O que mostra / What it shows
+
+Um HUD de leitura do setup OpenCode: quota, consumo, modelos, atividade, routing e (quando os dados existem) o estado do próprio setup.
+
+| Secção | Conteúdo |
+|---|---|
+| **Quota** | Janelas 5h / semana / mês, percentagens usadas, modo atual (normal, poupança, crítico, paragem), paralelismo e permissões Go, com os motivos da decisão. |
+| **Consumo** | Tokens e pedidos por janela, custo do mês, séries históricas e repartição entre o plano principal e o Go. |
+| **Modelos** | Modelos mais usados, por tokens e pedidos. |
+| **Atividade** | Pedidos por dia (14 dias). |
+| **Routing** | Decisões recentes de modo, com timestamp e motivos. |
+| **Setup e vault** *(opcional)* | Notas, palavras, links quebrados, órfãos, skills, scripts, regras de memória, post-its, tokens do AGENTS, pastas e tags do vault. |
+| **GPU** *(opcional)* | Segundos e chamadas ZeroGPU nas últimas 24h. |
+| **Automações** *(opcional)* | Tarefas agendadas: agenda, execuções, falhas e estado. |
+| **Saúde** *(opcional)* | Sistemas monitorizados (homeostase, lógica, recompensa, auditoria), registos e último evento. |
+
+É **só de leitura**: observa e agrega, mas não altera a configuração, não define limites e não dispara alertas. O modo mostrado vem da lógica de quota do próprio setup.
+
 ## Início rápido / Quick start
 
 ```powershell
