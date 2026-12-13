@@ -44,6 +44,14 @@ Um HUD de leitura do setup OpenCode: quota, consumo, modelos, atividade, routing
 
 É **só de leitura**: observa e agrega, mas não altera a configuração, não define limites e não dispara alertas. O modo mostrado vem da lógica de quota do próprio setup.
 
+## Para que serve / What it is for
+
+- **Antecipar limites:** ver quanto do plano já foi gasto em cada janela antes de bater no teto.
+- **Perceber o consumo:** que modelos e rotas puxam os tokens, e quanto está a ir para o Go.
+- **Entender o modo:** porque é que o setup mudou para poupança, crítico ou paragem, com os motivos à vista.
+- **Vigiar o setup inteiro:** vault, GPU, automações e saúde dos sistemas no mesmo painel.
+- **Mostrar sem expor:** o demo é anonimizado (modelos, rotas, datas e avisos removidos), por isso pode ser publicado como exemplo.
+
 ## Início rápido / Quick start
 
 ```powershell
