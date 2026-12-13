@@ -70,6 +70,26 @@ dashboard/index.html (demo)  ·  dashboard/local.html (dados reais)
 - **Vigiar o setup inteiro:** vault, GPU, automações e saúde dos sistemas no mesmo painel.
 - **Mostrar sem expor:** o demo é anonimizado (modelos, rotas, datas e avisos removidos), por isso pode ser publicado como exemplo.
 
+## GunCode e as alternativas / GunCode vs the alternatives
+
+O GunCode não substitui as ferramentas de uso em tempo real: complementa-as.
+
+- **Nativo do OpenCode** — `opencode stats` (CLI) resume sessões, custo e tokens por período (`--days`, `--models`, `--tools`, `--cost`, `--json`); no TUI, a barra lateral mostra os tokens do contexto e o custo da sessão atual.
+- **Plugins em tempo real** — dashboards e statuslines por sessão (tokenomics, opencode-usage, TokenScope, token-monitor, token-counter…): detalhe ao vivo, por pedido, com cache e custo por modelo.
+- **Analisadores de logs** — `ccusage`, `opencode-stats` (TUI) e afins leem a mesma base local para relatórios históricos.
+- **GunCode** — visão de conjunto do setup: janelas 5h/semana/mês, modo de routing e motivos, permissões Go, vault/GPU/automações/saúde, num HTML estático PT/EN, sem dependências e sem sair da máquina.
+
+Regra prática: **GunCode para o estado do setup; `opencode stats` ou um plugin para o detalhe em tempo real.**
+
+GunCode does not replace real-time usage tools: it complements them.
+
+- **OpenCode native** — `opencode stats` (CLI) summarises sessions, cost and tokens per period (`--days`, `--models`, `--tools`, `--cost`, `--json`); in the TUI, the sidebar shows the current context tokens and session cost.
+- **Real-time plugins** — per-session dashboards and statuslines (tokenomics, opencode-usage, TokenScope, token-monitor, token-counter…): live, per-request detail with cache and per-model cost.
+- **Log analysers** — `ccusage`, `opencode-stats` (TUI) and friends read the same local database for historical reports.
+- **GunCode** — the whole setup at a glance: 5h/week/month windows, routing mode and reasons, Go permissions, vault/GPU/automations/health, as a static PT/EN HTML file, no dependencies and nothing leaving the machine.
+
+Rule of thumb: **GunCode for the setup state; `opencode stats` or a plugin for real-time detail.**
+
 ## Início rápido / Quick start
 
 ```powershell
