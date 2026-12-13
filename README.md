@@ -129,6 +129,11 @@ GunCode/
 - O dashboard é só de leitura: agrega dados, não altera nada.
 - `docs/imagens/social-preview.png` é a imagem de pré-visualização social (1280×640) para colar em *Settings → Social preview* do GitHub.
 
+## Ligações / Links
+
+- YouTube: [@gunfather-org](https://www.youtube.com/@gunfather-org)
+- Facebook: [GunfatherOfficial](https://www.facebook.com/GunfatherOfficial/)
+
 ## Licença / License
 
 MIT © Gunfather

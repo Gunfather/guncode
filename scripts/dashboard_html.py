@@ -29,6 +29,7 @@ LOGO = MARCA / "g-mark-branco.png"
 WORDMARK = MARCA / "guncode-wordmark-grok.png"
 FAVICON = MARCA / "favicon-ciano.png"
 YOUTUBE = "https://www.youtube.com/@gunfather-org"
+FACEBOOK = "https://www.facebook.com/GunfatherOfficial"
 
 CORES = {
     "ciano": "#ffffff",
@@ -841,7 +842,8 @@ def construir_pagina(dados: dict) -> str:
 </header>"""
     corpo = construir_corpo(dados, "pt") + construir_corpo(dados, "en")
     rodape = (f'GUNCODE · {e(TEXTO["pt"]["rodape"])} · {e(TEXTO["en"]["rodape"])}'
-              f' · <a href="{YOUTUBE}">YouTube @gunfather-org</a>')
+              f' · <a href="{YOUTUBE}">YouTube @gunfather-org</a>'
+              f' · <a href="{FACEBOOK}">Facebook GunfatherOfficial</a>')
     return (f'<!DOCTYPE html>\n<html lang="pt-PT">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'{favicon}\n'
