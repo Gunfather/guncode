@@ -88,11 +88,25 @@ python scripts\dashboard_html.py --abrir
 
 ## Usar os teus dados / Use your own data
 
-O gerador lê um JSON com as secções `quota`, `janelas`, `consumo_historico`, `modelos`, `atividade` e `decisoes`, e as secções opcionais `setup`, `gpu`, `automacoes` e `saude` (ver `demo/dashboard_dados.json`). O GunCode não recolhe os dados sozinho: o JSON tem de ser produzido por um agregador teu.
+O gerador lê um JSON com as secções `quota`, `janelas`, `consumo_historico`, `modelos`, `atividade` e `decisoes`, e as secções opcionais `setup`, `gpu`, `automacoes` e `saude` (ver `demo/dashboard_dados.json`). O GunCode não recolhe os dados sozinho: o JSON tem de ser produzido por um agregador teu (ou pelo agregador de referência abaixo).
 
 ```powershell
 python scripts\dashboard_html.py --dados caminho\dashboard_dados.json --saida dashboard\index.html
 ```
+
+## Ler a base do OpenCode / Read the OpenCode database
+
+O GunCode não recolhe dados. Inclui um agregador de referência (só stdlib, `sqlite3` + `json`) que lê a base local do OpenCode e escreve o JSON no esquema do HUD:
+
+```powershell
+python scripts\agregar_opencode.py --saida dados.json
+python scripts\dashboard_html.py --dados dados.json --abrir
+```
+
+- Base por omissão: `%USERPROFILE%\.local\share\opencode\opencode.db` (ou `--db caminho` / variável `OPENCODE_DB`).
+- Campos **core** (saem da base): `janelas`, `consumo_historico`, `modelos`, `atividade`. Campos **dependentes do setup**: `quota` e `decisoes` ficam neutros, porque as quotas/limites do provider não estão guardados localmente.
+- `tokens` = input + output + reasoning (o cache é contabilizado à parte pelo provider) e `pedidos` = respostas do assistente.
+- `--fator-go` escolhe o prefixo de provider tratado como Go (omissão: `opencode`).
 
 ## Gerar um demo anonimizado / Generate an anonymized demo
 
@@ -108,6 +122,7 @@ O demo desloca datas, escala valores, remove caminhos e avisos do setup e substi
 GunCode/
 ├─ scripts/
 │  ├─ dashboard_html.py   # gerador do HUD (HTML+CSS+SVG inline)
+│  ├─ agregar_opencode.py # agregador de referencia da base SQLite do OpenCode
 │  └─ gerar_demo.py       # deriva um demo anonimizado dos dados reais
 ├─ demo/dashboard_dados.json
 ├─ dashboard/index.html   # saída gerada (demo)
