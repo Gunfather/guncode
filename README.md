@@ -44,6 +44,24 @@ Um HUD de leitura do setup OpenCode: quota, consumo, modelos, atividade, routing
 
 É **só de leitura**: observa e agrega, mas não altera a configuração, não define limites e não dispara alertas. O modo mostrado vem da lógica de quota do próprio setup.
 
+## Como funciona / How it works
+
+O GunCode não fala com o OpenCode diretamente: lê um JSON com o estado do setup e desenha o HUD a partir dele.
+
+```
+OpenCode (sessões, quota, modelos, vault…)
+        │  agregador (ex.: dashboard_master.py numa tarefa agendada)
+        ▼
+dashboard_dados.json
+        │  python scripts\dashboard_html.py --dados … --saida …
+        ▼
+dashboard/index.html (demo)  ·  dashboard/local.html (dados reais)
+```
+
+- O agregador que recolhe os dados vive fora deste repo; qualquer script que produza o esquema do `demo/dashboard_dados.json` serve. No setup original corre a cada 15 minutos.
+- O painel de configuração no topo do HUD é onboarding estático (passos e botões de copiar) — não altera o setup nem deteta sessões.
+- Não há exportação manual obrigatória: se já tiveres o JSON, basta apontar `--dados` para ele.
+
 ## Para que serve / What it is for
 
 - **Antecipar limites:** ver quanto do plano já foi gasto em cada janela antes de bater no teto.
@@ -70,7 +88,7 @@ python scripts\dashboard_html.py --abrir
 
 ## Usar os teus dados / Use your own data
 
-O gerador lê um JSON com as secções `quota`, `janelas`, `consumo_historico`, `modelos`, `atividade` e `decisoes`, e as secções opcionais `setup`, `gpu`, `automacoes` e `saude` (ver `demo/dashboard_dados.json`).
+O gerador lê um JSON com as secções `quota`, `janelas`, `consumo_historico`, `modelos`, `atividade` e `decisoes`, e as secções opcionais `setup`, `gpu`, `automacoes` e `saude` (ver `demo/dashboard_dados.json`). O GunCode não recolhe os dados sozinho: o JSON tem de ser produzido por um agregador teu.
 
 ```powershell
 python scripts\dashboard_html.py --dados caminho\dashboard_dados.json --saida dashboard\index.html
