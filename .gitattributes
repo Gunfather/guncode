@@ -1,0 +1,15 @@
+# Line endings: normalizar para LF no repositório, CRLF no checkout Windows
+* text=auto eol=lf
+
+# Binários não devem ser alterados
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+*.ai binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.db binary

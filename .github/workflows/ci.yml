@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Testes (Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Instalar dependências de teste
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Compilar scripts (verificar sintaxe)
+        run: |
+          python -m py_compile scripts/agregar_opencode.py
+          python -m py_compile scripts/dashboard_html.py
+          python -m py_compile scripts/gerar_demo.py
+
+      - name: Correr testes
+        run: |
+          python -m pytest tests/ -v
+
+      - name: Gerar dashboard de teste
+        run: |
+          python scripts/dashboard_html.py --dados demo/dashboard_dados.json --saida /tmp/test_dashboard.html
+          test -f /tmp/test_dashboard.html
+
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ruff
+        run: pip install ruff
+
+      - name: Verificar lint
+        run: ruff check scripts/ tests/
+
+      - name: Verificar formatação
+        run: ruff format --check scripts/ tests/
+
+  demo-check:
+    name: Verificar demo pública
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerar dashboard e verificar que não há diff
+        run: |
+          python scripts/dashboard_html.py --dados demo/dashboard_dados.json --saida dashboard/index.html
+          git diff --exit-code dashboard/index.html

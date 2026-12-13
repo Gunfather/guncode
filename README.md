@@ -146,18 +146,42 @@ GunCode/
 │  ├─ dashboard_html.py   # gerador do HUD (HTML+CSS+SVG inline)
 │  ├─ agregar_opencode.py # agregador de referencia da base SQLite do OpenCode
 │  └─ gerar_demo.py       # deriva um demo anonimizado dos dados reais
+├─ tests/                 # testes pytest (31 testes)
 ├─ demo/dashboard_dados.json
-├─ dashboard/index.html   # saída gerada (demo)
-└─ docs/imagens/          # capturas e marca
-   ├─ hero.jpg · dashboard.jpg · dashboard-en.jpg
-   ├─ social-preview.png  # 1280×640 para as definições do repositório
-   └─ marca/              # marca e variantes
+├─ dashboard/
+│  ├─ index.html          # saída gerada (demo público)
+│  └─ local.html          # dados reais (gitignored)
+├─ .github/workflows/     # CI (testes + lint) e deploy Pages
+├─ docs/
+│  ├─ imagens/            # capturas, marca, social preview
+│  └─ artigo/             # artigo do Medium
+├─ pyproject.toml         # config do projeto + ruff + pytest
+└─ README.md
 ```
 
 ## Requisitos / Requirements
 
 - Python 3.10+
 - Nada mais: o gerador usa só a biblioteca padrão.
+
+## Desenvolvimento / Development
+
+```powershell
+# Instalar dependências de dev (testes + lint)
+pip install -e ".[dev]"
+
+# Correr testes
+python -m pytest tests/ -v
+
+# Lint e formatação
+ruff check scripts/ tests/
+ruff format scripts/ tests/
+
+# Regenerar o dashboard demo
+python scripts\dashboard_html.py
+```
+
+CI corre automaticamente em cada push/PR: testes em Ubuntu + Windows com Python 3.10–3.12, lint com ruff e verificação de que o demo público está atualizado.
 
 ## Notas / Notes
 
